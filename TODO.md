@@ -463,7 +463,9 @@
     two Listen links clicked where the 3D pages draw them play, each with its band; the search
     ("songs": 12 books) lists no "In the text"; the reader's line, the 3D contents' outline on a
     TV and the card's A− and A+ as before; axe nothing through the view in each theme. No page
-    errors or warnings.
+    errors or warnings. The same again on the site after the deploy (1f09d81's), whose books that
+    play are pre-rendered byte for byte as before the merge: 115 books, their 865 parts with 5,222
+    sound links, 84 sound files, the catalogue and the sound index.
   - Reading in 3D the spread is small on a TV (the reading pose of a desktop screen); the text
     view is the readable way for now.
 - **Sounds on a TV** (music; requested 2026-10-25; done in a browser the same day, and the TV's
