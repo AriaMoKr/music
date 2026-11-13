@@ -202,7 +202,9 @@ whole. It works on GitHub Pages (no server) and beside a server's own libraries.
   own ZIM files or the addresses reopened as the page starts: they are not new to the visitor,
   and the box showed them opening). With several files the
   box's head has a Stop: no more files are opened (`openFiles`' `stopped`; "Stopped: N files
-  not opened."). Several files opened together go to the "Opened here" place (§5.6), one to its
+  not opened."). The box's buttons are drawn as the card's (Stop as its Open, the rows' toggle
+  as its ⟳, a row's × as a library's), never on the browser's own button grey (#6b6b6b in a
+  dark color scheme, on which Stop's text was 4.3:1), each a 24 px target. Several files opened together go to the "Opened here" place (§5.6), one to its
   own room. Under the
   button, a line links an example to download
   (`EXAMPLE_ZIM` in `local/local.js`: Gutenberg LCC-M, 3.7 GB, from tools/demo-set.txt, which a
@@ -231,7 +233,14 @@ whole. It works on GitHub Pages (no server) and beside a server's own libraries.
   (remembered) a row per file with its
   bar, its time ("waiting" while queued, the time counted from its start) and a × that stops
   the build and closes the file (`close`: the archive's reads then fail and the build ends
-  silently; a closed library tells no more, `_setIndexing`), forgetting it for Reopen. The index is
+  silently; a closed library tells no more, `_setIndexing`), forgetting it for Reopen. The box
+  is drawn again every second, in place (`drawInPlace`, `ui/keep-focus.js`): a row still listed
+  keeps its elements, so its × keeps the keyboard's focus through the seconds and a screen reader
+  is told nothing again; when its row goes, the focus goes to the × now in its place, else to the
+  toggle or Stop, and once the box hides, near the card's libraries (`keepFocus`, §5.6). The head
+  line is no live region: a hidden status of its own (`.ov-status-said`, `setStatus`'s `said`)
+  tells a screen reader the same words without the seconds and the time left, when they change
+  (opening, indexing, how many are ready), not every second. The index is
   kept in IndexedDB (`local/idb-store.js`: the store interface of `server/cache-store.js`, one
   object store, name → string or `Uint8Array`; `appendBytes` and `truncate` read and write
   back in one transaction), named by the ZIM's UUID like the server's, so a file is indexed
@@ -2037,11 +2046,31 @@ States: `browse` → `inspect` → `opening` → `read` (and back), plus `busy` 
   `fulltext` and three letters or more, `asksText`), the list and the status say "Searching…"
   and the list is `aria-busy`, for 10 s at most (`RESULTS_WAIT`, for a stalled request; what
   comes later is still listed); "No results" waits until then. A search that fails counts as
-  none found.
+  none found. When the libraries or their books change while the list shows (the site's own ZIM
+  files open as the page starts, §2.6; a library closed by its ×; an index ready; not their
+  details alone, such as an index build's progress), the list is made again for them
+  (`_relist`): the books matched again, the articles and the hits asked again of the libraries
+  now there, those of a library gone left out at once. It is not a new query: the highlighted
+  result stays that result, found by what it is, since every entry is made anew (`resultKey`:
+  its kind, library and book, article and the name it was found by, or page), the list keeps its
+  scroll, and it waits ("Searching…") only when nothing is left to list.
   The card stays within the screen and scrolls inside it; on a short screen (a phone held
   sideways, height ≤ 500 px) it stops above the buttons at the foot, its library list does not
   scroll on its own, and the hint goes; between 641 and 780 px wide the search box takes the space
-  beside the card.
+  beside the card. Elsewhere the library list scrolls in a box of its own (40 % of the screen's
+  height; a TV's is in the card's one scroll, §5.9), and while it does it is a region named
+  "Libraries" that takes the focus (Tab) and whose keys are its own (`data-own-keys`: ↑ ↓ scroll
+  it rather than walk; `_fitLibs`, run as it is filled and as it is resized): until a file of
+  this device is open nothing in it takes the focus (axe's scrollable-region-focusable).
+  The list is drawn again with every catalogue (`setLibraries`), in place (`ui/keep-focus.js`
+  `drawInPlace`: a library still there keeps its elements, its picture too), so a library's ×
+  keeps the keyboard's focus. When the library of a × with the keyboard's focus goes (closed by
+  it, or from elsewhere), the focus goes to the × now in its place (the next, else the last), and
+  with none left near (`_nearLibraries`): the list itself while it scrolls, else the first button
+  under it that shows ("Browse Kiwix's library…", "Open ZIM files…"), else the card's –; so too
+  when the list has the focus and stops scrolling (`_fitLibs` takes its `tabindex` away). Only a
+  focus that shows (`:focus-visible`) is kept so (`keepFocus`): after a click on a × the focus is
+  let go, as a pointer's is. A screen reader hears of a move only when the × it was on has gone.
 
 ### 5.7 Bootstrap (`main.js`)
 
@@ -2356,13 +2385,16 @@ ui/text-view.js, ui/remote.js); main.js only wires them.
     TalkBack's rewind and fast-forward: `overlay.remoteKey`), and so do typing, Back, the list
     closing or the focus moved elsewhere. The highlight follows the focus, so no result looks
     chosen while the box has it. A focused result keeps the focus when the article results or
-    the text hits arrive and the list is made again: the same result, not its place (a book
-    after the 6th keeps every book listed, §5.6); closing the list drops the searches still to
+    the text hits arrive, or the libraries change, and the list is made again: the same result,
+    not its place (a book after the 6th keeps every book listed, §5.6); closing the list drops the searches still to
     come (on a desktop too, where it reopened the list after Escape).
   - The focus falling to nowhere (a control that hid itself: ↩ Back after the last link, Put
     back) is walking again (common's), except in an open dialog, where it goes to the dialog's
     first control (`LibraryRemote.walk`); the help's reset Cancel gives it back to "Reset stored
-    data…".
+    data…". The card's lists never let it fall: OK on a library's × or a build's × leaves the
+    focus on the × now in its place, else near (§5.6, §2.6), the remote still in the card, and ↓
+    goes on from there. TalkBack's OK comes as a click: whether the focus stays then waits with
+    the TV's other checks (TODO).
   - **The book's buttons** stand in for the letter keys (`.ov-book`, shown in TV mode): in hand
     Read, Read as text (T), In front of me (F), Put back; open Contents (C, `aria-pressed`),
     A− / A+ (named as the text view's), Theme (N), 1 page / 2 pages (P), In front of me, ↩ Back
@@ -2589,5 +2621,60 @@ ui/text-view.js, ui/remote.js); main.js only wires them.
     Science Monthly, 8,952 parts) gives the notice, and the book goes back. axe at a book, an
     article, a hit and the last result: nothing. Without `--kiwix-serve` no library has
     `fulltext`, `text` answers 404 with why, and the checks above give main's results.
+
+  And again (2026-11-06), while the main site opens the three ZIM files it ships (golf,
+  mathematics and physics Wikipedias), held back (CDP, `*/zims/*`) so that the status box shows
+  "Opening 3 ZIM files…" with its Stop: this checkout's page over the live site's files (through
+  a local proxy that gives each file the first date it saw: TODO, "The site's ZIM files carry two
+  dates"), and before it the live site:
+  - axe at 1280×800, at 375×812 and on a TV (`?tv=emulate`), while they open and once they are
+    open: nothing. Before: Stop's text 4.31:1 on the browser's grey (color-contrast, serious; now
+    8.96:1), and on the desktop and the phone the library list, 479 px scrolling in 320 and 325
+    with nothing in it to focus (scrollable-region-focusable, serious; a TV's list is in the
+    card's one scroll).
+  - The list scrolling in its own box is a region "Libraries" that Tab reaches, outlined, and ↓
+    scrolls it 40 px, the view standing still. Before: Tab reached it (Chrome's own), but ↓
+    walked the view back 0.8 m and scrolled nothing.
+  - "language" typed while they open lists 11 results (Gutenberg's 6 books, WikiMed's 5
+    articles); once they are open, 14, 8 of them articles, as when typed after, and never
+    "Searching…" in between. A book or an article highlighted (desktop) or focused (TV) is the
+    same result after. Before: the 11 for good.
+  - Golf closed by its × while "golf" lists 18 results, 14 of them its own: they go at once, the
+    other 4 kept. Before: all 18 stayed.
+  - A Wikisource file of this device opened once they are open, its index built from the file
+    (the site's prebuilt one answered 404): the rows' toggle 7.22:1 (13 px on the desktop, 16 px
+    on a TV) and a row's × 7.22:1 (14.17:1 under the pointer), 24 px square. Before: both
+    4.31:1, the × 22 px high on the desktop. The card's Leave, Reopen and Forget 8.99:1 (before:
+    4.31:1, 2.19:1 and 2.19:1). axe: nothing.
+
+  And again (2026-11-11), the card's lists drawn again with the keyboard's focus on a ×
+  (`ui/keep-focus.js`; `test/client-keep-focus.test.js` over `test/helpers/focus-dom.js`): this
+  checkout's page over the live site's files as above, and before it the live site:
+  - Tab to a library's ×: the catalogue drawn again with nothing changed leaves the focus on the
+    same element. Enter closes its library, and the focus is on the × now in its place, shown
+    (the next; after the last, the one before it, still the element Tab first reached); with the
+    last closed, on the list ("Libraries": it still scrolls, with the site's pre-rendered
+    libraries), and Tab goes on to "Browse Kiwix's library…". Before: the focus fell to `<body>`
+    at the first redraw.
+  - A click on a ×: the focus is let go (`<body>`); no other × takes it.
+  - The list with the focus, the window made 2,600 px tall: it no longer scrolls, and the focus is
+    on "Browse Kiwix's library…", shown.
+  - On a TV (`?tv=emulate`): ↑ from the Controls help to the last ×, then OK on each in turn: the
+    focus on the × now in its place, the remote still in the card; after the last, on "Browse
+    Kiwix's library…", and ↓ goes on to the address box, the view standing still. Before: OK
+    sent the focus to the 3D view, walking.
+  - While the site's files open (held back), the line shown changed 6 times in 6 s and what a
+    screen reader is told not once ("Opening 3 ZIM files…"); with a Wikisource file of this
+    device indexing (its prebuilt index answered 404), 6 and 0 ("Indexing Wikisource"). Before:
+    the line shown was the live region, changed every second.
+  - Tab (↓ on a TV) to that build's ×: the same element keeps the focus, shown, through 6 s of
+    the box drawn again; Enter (OK) stops the build and closes the file, and the focus goes near
+    (the list; on a TV "Browse Kiwix's library…", still in the card). Before: the focus fell to
+    `<body>` within the second, and on a TV to the 3D view, where OK went to the aim dot and the
+    build went on.
+  - Three rows put in with `setStatus`, the middle one's × with the focus: kept through the
+    redraws, then on the next × when its row went, on the one left, and on the list once the box
+    hid.
+  - axe with the focus on a library's × and on a build's ×, at 1280×800 and on a TV: nothing.
 
   The TV itself, its frame rate included, is another session's (TODO).

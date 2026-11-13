@@ -442,6 +442,28 @@
     keeps every book listed (done 2026-11-05 in a browser, SPEC §5.6, §5.9; for that session to
     check on the TV). A full-text hit with the focus stays too when the articles come after the
     hits (2026-11-06).
+  - OK on a library's × or a build's × in the card: its list was drawn again (the libraries with
+    every catalogue, the builds every second) and the focus went with the old one, so the remote
+    walked again. Now the focus stays, on the × now in its place or near (done 2026-11-11 in a
+    browser, SPEC §5.6, §5.9; for that session to check on the TV). Only a focus that shows
+    (`:focus-visible`) is kept, and TalkBack's OK comes as a click: whether the focus stays
+    after it is for that session too.
+  - In music (vrlbry's `6038771` and `7ab0bb1`, merged 2026-11-12; pv's merge brief): the
+    libraries' lines keep music's words for their sounds, drawn in place too. Tests: 676 pass, 2
+    skipped. Checked here in headless Chrome on the server (the bad-password count stayed 0),
+    with three small ZIM files of this device opened through the card's file input (the tests'
+    fixtures: two "1 books · ♪ 1 play 2 sounds", one of 8 books): Tab to the first × on a
+    desktop, Menu and ↑ to the last with `?tv=emulate`; the list drawn again unchanged keeps the
+    focus there; Enter (OK) on each in turn puts it on the × now in its place, shown, and after
+    the last on "Browse Kiwix's library…", from which Tab goes on to "Open ZIM files…" (↓ to the
+    address box), the remote still in the card and the view standing still. axe: nothing in the
+    card with no file open, with the files open, with the focus on a × and with them closed, on a
+    desktop and on a TV. The Shanty Book as before: the text view's Listen links play, each
+    marked alone and named by the Now playing bar (its Next and Stop too), the view where it was;
+    two Listen links clicked where the 3D pages draw them play, each with its band; the search
+    ("songs": 12 books) lists no "In the text"; the reader's line, the 3D contents' outline on a
+    TV and the card's A− and A+ as before; axe nothing through the view in each theme. No page
+    errors or warnings.
   - Reading in 3D the spread is small on a TV (the reading pose of a desktop screen); the text
     view is the readable way for now.
 - **Sounds on a TV** (music; requested 2026-10-25; done in a browser the same day, and the TV's
@@ -642,7 +664,25 @@
     again on the site after the deploy (4c76b21's), whose books that play are pre-rendered byte
     for byte as before the merge: 115 books, their 865 parts with 5,222 sound links, 84 sound
     files, the catalogue and the sound index.
- On the Quest: 380 → 104 standing (both eyes), 142 → 56
+- **The kiosk's search when the libraries change.** The overlay's list is made again when the
+  libraries or their books change while it shows (`overlay._relist`, 2026-11-06: the main site's
+  own ZIM files open a few seconds after the page, ~10 s on a Quest). The kiosk's Search tab (VR)
+  is not: a query typed meanwhile keeps the results of the libraries it was typed for until it is
+  typed again. `interaction.setCatalog` could run `_runSearch` again for a query shown.
+- **The site's ZIM files carry two dates.** GitHub Pages' CDN gives each of the site's ZIM files
+  one of two Last-Modified dates, 2 s apart, by the node that answers (2026-11-07, 1.5 h after a
+  deploy: 03:33:46 and 03:33:48 GMT for all three, from nodes at San Jose, Los Angeles and
+  Burbank alike; the ETag holds the date too). `HttpSource` takes an answer dated otherwise than
+  the probe for a changed file ("the file changed on the server: open it again"), so a page whose
+  reads reach two such nodes cannot read the file. A browser's reads go over one connection; it
+  showed here through a local proxy whose reads went over several (the golf ZIM's articles were
+  not found, and a file never opened). Whether one connection can meet both dates (a node
+  fetching the file again once its copy is 10 minutes old, a connection made again) is not
+  known. The block cache keys reads by the date too (`block-cache.js`), so a visit that probed
+  the other date reads anew. To decide: dates within a minute or so as one edition (a deploy
+  takes minutes, a new edition at a mirror's address comes days later), or the site's own files
+  checked by size alone (each deploy uploads the same bytes).
+- **All-libraries hall draw calls.** On the Quest: 380 → 104 standing (both eyes), 142 → 56
   walking, with one draw call per sign and no books drawn behind a nearer row. The room itself
   (chandeliers, walls, wainscots, ~31 calls per eye) could still be merged per material.
 - **Server code review.** An earlier review recorded 5 minor findings that were never fixed, and
