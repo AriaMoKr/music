@@ -684,6 +684,37 @@
   the other date reads anew. To decide: dates within a minute or so as one edition (a deploy
   takes minutes, a new edition at a mirror's address comes days later), or the site's own files
   checked by size alone (each deploy uploads the same bytes).
+- **Kiwix's newer Gutenberg files (papers2zim)** (reported 2026-11-12; read since the same day,
+  SPEC §2.2). Kiwix's first, `gutenberg_af_all_2026-11.zim` (17 books, `zim/books/`), opened as
+  a generic library of 86 "books" by "gutenberg.org", each starting with three icons; it is now a
+  Gutenberg library like the older files, its books' ids their Gutenberg numbers. Open:
+  - *A long list from the web.* A list page holds 500 books with their descriptions (12.7 KB of
+    JSON for 17, ~745 bytes a book, against ~100 a row of the older script); an English file of
+    60,000 books would be ~120 pages, ~45 MB before compression, read before its first room
+    shows. Measure once one is published (the older `gutenberg_en_all` opened from the web in
+    about 10 s).
+  - *Not read yet:* a book's own JSON has a subtitle that is not in its title ("Met tekeninge van
+    J.H. Pierneef"), its licence and its author's years and portrait; the entries' descriptions.
+  - *The demo set's file.* `gutenberg_en_lcc-m_2026-03.zim` is in the old form; once Kiwix
+    replaces the English files it may leave the mirror. No release can keep a copy, as vrlbry's
+    "demo-set" keeps its `lcc-p`: at 3.7 GB it is over the 2 GiB a release asset may be. When it
+    goes, the Pages build has it only from the cache, the books' MP3s (read from the mirror by
+    their byte range) stop, and the card's example (`EXAMPLE_ZIM`, local/local.js), the same
+    file, needs another one.
+  - In music (vrlbry's `d2b79aa`, `7d89df9` and `956a781`, merged 2026-11-13; pv's merge brief):
+    the download step as vrlbry's, whose fallback has no release here. Tests: 684 pass, 2
+    skipped. Checked here in headless Chrome on the server (the bad-password count stayed 0): the
+    tests' file of the new form, named `gutenberg_af_all_2026-11.zim` and opened from this
+    device, is "Gutenberg · every book (AF)", a Gutenberg library of 5 books (301, 302, 303, 305
+    and `coverless`, which has no cover to give its number; classes P, CDEF and G; "Op die
+    delwerye" with "Vyf sketse" as its subtitle). Trek Tale, found by the search and taken by
+    Enter (on a TV ↓ and OK, then the card's Read), opens in 3D at its first page and in the text
+    view as "Ann Author Trek Tale One The trek begins…", with its two pictures and none of
+    papers2zim's controls. axe: nothing on the card, in the search's list, in 3D or in the text
+    view, on a desktop and on a TV. The Shanty Book as before: its Listen links play in the text
+    view and on the 3D pages, the Now playing bar with them, and the search, the reader's line,
+    the 3D contents on a TV and the card's A− and A+ as they were; axe nothing through the view
+    in each theme. No page errors or warnings.
 - **All-libraries hall draw calls.** On the Quest: 380 → 104 standing (both eyes), 142 → 56
   walking, with one draw call per sign and no books drawn behind a nearer row. The room itself
   (chandeliers, walls, wainscots, ~31 calls per eye) could still be merged per material.

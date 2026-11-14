@@ -6,7 +6,9 @@
 # proxy: part pre-rendered (--zims: JSON files, read without the browser's worker), part as the ZIM
 # files themselves (--zim-files: opened in the browser with each visit, with their indexes). Here
 # it is Gutenberg's Music class alone, pre-rendered with its MIDI files: ~810 MB. Its MP3s stay
-# in the ZIM on Kiwix's mirror, read by their byte range (--sources).
+# in the ZIM on Kiwix's mirror, read by their byte range (--sources). The ZIM comes from Kiwix's
+# mirror only: at 3.7 GB it is over the 2 GiB a release asset may be, so there is no release
+# "demo-set" here for the download step to fall back to.
 #
 # Prebuilt indexes (tools/build-indexes.mjs, tools/indexes.txt): for big Wikipedias and
 # Wikisources a visitor opens from the web (Kiwix's library), which would otherwise need a build
@@ -64,15 +66,24 @@ jobs:
         with:
           path: .demo
           key: demo-set-${{ hashFiles('tools/demo-set.txt') }}
+      # From Kiwix's mirror; a file it no longer has, from the release "demo-set", which keeps
+      # copies of Kiwix's files exactly as published (the same size and SHA-256: gh release upload
+      # demo-set <file>, from a PC that has it).
       - name: Download the demo set
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p .demo/render .demo/files
           while read -r url form _; do
             case "$url" in ''|'#'*) continue ;; esac
             dir=.demo/render
             [ "$form" = file ] && dir=.demo/files
-            file="$dir/$(basename "$url")"
-            [ -f "$file" ] || curl -fsSL --retry 3 -o "$file" "$url"
+            name=$(basename "$url")
+            [ -f "$dir/$name" ] && continue
+            curl -fsSL --retry 3 -o "$dir/$name" "$url" || {
+              echo "::warning::$name could not be downloaded from Kiwix's mirror; trying the release \"demo-set\""
+              gh release download demo-set --repo "$GITHUB_REPOSITORY" --pattern "$name" --dir "$dir" --clobber < /dev/null
+            }
           done < tools/demo-set.txt
           ls -l .demo/render .demo/files
       - name: Build the site

@@ -26,7 +26,7 @@ import { createLocalLibraries } from '../public/js/local/local-handler.js';
 import { memoryStore, withPrebuilt } from '../public/js/local/prebuilt.js';
 import { fileStore } from '../server/cache-store.js';
 import {
-  AIR_MP3, png, writeGenericZim, writeGutenbergZim, writeOldGutenbergZim, writeSoundsZim, writeWikipediaZim, writeWikisourceZim,
+  AIR_MP3, png, writeGenericZim, writeGutenbergZim, writeOldGutenbergZim, writePapersGutenbergZim, writeSoundsZim, writeWikipediaZim, writeWikisourceZim,
 } from './helpers/zim-fixtures.js';
 import { TUNE } from './helpers/midi-writer.js';
 import { writeZim } from './helpers/zimwriter.js';
@@ -219,6 +219,15 @@ describe('local library (ZIM files read in the browser)', () => {
     await sameAnswers(writeOldGutenbergZim(path.join(tmp, 'old.zim')).filePath);
   });
 
+  it('answers like the server for one of Kiwix\'s newer Gutenberg ZIMs (papers2zim: JSON lists, WebP)', async () => {
+    const { local, id, server } = await sameAnswers(writePapersGutenbergZim(path.join(tmp, 'gutenberg_af_all.zim')).filePath);
+    assert.equal(server.info.kind, 'gutenberg');
+    assert.deepEqual(server.books.map((b) => b.id), ['301', '302', '303', '305', 'coverless']);
+    provide(browser);
+    const front = (await local.call('image', { url: `/zim/${id}/C/301/images/front.jpg.webp` })).value;
+    assert.equal(front.mime, 'image/webp');
+  });
+
   it('answers like the server for a generic ZIM, with zstd or xz clusters', async () => {
     await sameAnswers(writeGenericZim(path.join(tmp, 'generic.zim')).filePath);
     const html = (t) => `<html><head><title>${t}</title></head><body><h1>${t}</h1><p>${'Words of the page. '.repeat(50)}</p></body></html>`;
@@ -382,7 +391,7 @@ describe('local library (ZIM files read in the browser)', () => {
 
   it('answers like the server for ZIMs read from a web address (range requests)', async () => {
     const before = web.requests.length;
-    for (const write of [writeGutenbergZim, writeOldGutenbergZim, writeGenericZim, writeWikipediaZim, writeWikisourceZim]) {
+    for (const write of [writeGutenbergZim, writeOldGutenbergZim, writePapersGutenbergZim, writeGenericZim, writeWikipediaZim, writeWikisourceZim]) {
       const file = write(path.join(tmp, `web-${write.name.replace(/^write|Zim$/g, '').toLowerCase()}.zim`)).filePath;
       await sameAnswers(file, { via: 'url' });
     }
