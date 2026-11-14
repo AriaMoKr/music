@@ -714,7 +714,18 @@
     view, on a desktop and on a TV. The Shanty Book as before: its Listen links play in the text
     view and on the 3D pages, the Now playing bar with them, and the search, the reader's line,
     the 3D contents on a TV and the card's A− and A+ as they were; axe nothing through the view
-    in each theme. No page errors or warnings.
+    in each theme. No page errors or warnings. The same on the site after the deploy (d9c41f2's,
+    its ZIM from the cache): Kiwix's dialog, Gutenberg, Afrikaans lists Kiwix's file as
+    `gutenberg_af_all_2026-11a.zim` (41 MB), and "Gutenberg · every book (AF)" opens from its
+    mirror in 12–25 s as a Gutenberg library of 17 books, each with its author, number, class (P,
+    G, CDEF) and cover. Trekkerswee (Totius), found by the search with its cover and taken by
+    Enter (OK on a TV), opens in 3D and in the text view on its title page (Totius, Trekkerswee,
+    "Met tekeninge van J.H. Pierneef", Tafelberg, Pierneef's woodcut), its 4 pictures loaded,
+    with no icons. axe: nothing in the dialog, on the card, in the list, in 3D or in the text view,
+    on a desktop and on a TV. The books that play are pre-rendered byte for byte as before: 115
+    books, their 865 parts with 5,222 sound links, 84 sound files, the catalogue and the sound
+    index. One first visit with `?tv=emulate`, of six, did not start within 60 s (the others
+    within 3 s); Pages answered 503 at times for `indexes/list.json`, which the site lacks (404).
 - **All-libraries hall draw calls.** On the Quest: 380 → 104 standing (both eyes), 142 → 56
   walking, with one draw call per sign and no books drawn behind a nearer row. The room itself
   (chandeliers, walls, wainscots, ~31 calls per eye) could still be merged per material.
