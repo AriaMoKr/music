@@ -226,7 +226,9 @@
     nothing on the card or in the dialog, on a desktop and on a TV. The Shanty Book as before:
     its Listen links play in the text view and on the 3D pages, the Now playing bar with them,
     the search, the reader's line and the TV's search as they were; axe nothing through the view
-    in each theme. No page errors or warnings. The same on the site after the deploy (`c19322b`'s,
+    in each theme. No script errors or warnings; a list asked for also asks for
+    `indexes/list.json`, which neither the server nor the site has (a 404; before the merge, one
+    on every load). The same on the site after the deploy (`c19322b`'s,
     5 weeks after the last one: GitHub had dropped the demo set's cache, unused for over 7 days,
     so the ZIM came from Kiwix's mirror again, in 1.6 min, and was cached anew): untouched for
     20 s, in a new profile, on a desktop, with a German browser, on a phone and with
@@ -235,8 +237,22 @@
     in German; the card's dialog listed the same 39 with their pictures (on a TV by the remote's
     OK), and the kiosk then listed them without a press; axe nothing on the card or in the
     dialog, on a desktop and on a TV. The books that play are pre-rendered byte for byte as
-    before from the ZIM downloaded anew (115 books, their 865 parts with 5,222 sound links, 84
-    sound files, the catalogue and the sound index: 1,066 files), and The Shanty Book is as here.
+    before from the ZIM downloaded anew (the catalogue, the sound index, the 115 books with their
+    865 parts and 5,222 sound links, and each book's first sound file, 84 of them: 1,066 files),
+    and The Shanty Book is as here. Then against a copy of the ZIM (Kiwix's file, of its size):
+    each of the 2,963 MIDI files the site ships is its entry's bytes, as many as its links say,
+    and each of the 2,240 recordings' ranges on Kiwix's mirror is exactly its entry's bytes in
+    the file. The merge's message says each of the seven files changes by exactly vrlbry's
+    lines: six do, and TODO.md takes this note too. A review afterwards (2026-12-23, eight
+    agents, reading only) found the merge as above, and the page asking no host but its own
+    until asked also on a returning visit (no web address kept), with a scene restored on the
+    Kiwix tab, `?place=` links, the stand's other tabs, two minutes untouched and the page hidden
+    and shown. Among what it found in vrlbry's code and text, sent on for vrlbry: in VR the
+    controllers' models come from `cdn.jsdelivr.net` (three's default path), even in a session
+    handed over by the Hallway; a scene saved with the card's Kiwix dialog open reopens it when
+    restored, and so reads Kiwix's list, where the docs say only that a scene restored on the tab
+    does not ask; no test covers the kiosk's gating in `interaction.js`. On a TV, see the stand's
+    tab row below.
 - **Garbage collection pauses** are now the main source of dropped frames on a Quest 3. The
   atlas stalls are fixed (run 2026-10-05 03:37: walking the hall 9.1 % → 0.1 % dropped, an
   ordinary room 5.4 % → 1.8 %, no drop before an atlas arrived, down from 343 of 406), and of
@@ -496,7 +512,7 @@
     TV and the card's A− and A+ as before; axe nothing through the view in each theme. No page
     errors or warnings. The same again on the site after the deploy (1f09d81's), whose books that
     play are pre-rendered byte for byte as before the merge: 115 books, their 865 parts with 5,222
-    sound links, 84 sound files, the catalogue and the sound index.
+    sound links, each book's first sound file (84), the catalogue and the sound index.
   - Reading in 3D the spread is small on a TV (the reading pose of a desktop screen); the text
     view is the readable way for now.
 - **Sounds on a TV** (music; requested 2026-10-25; done in a browser the same day, and the TV's
@@ -568,6 +584,15 @@
   - The stand's tab row (♪ Listen among them) is above the dot on a TV, tipped or level (the
     dot at 369 px of its 1,000 level, 535–747 tipped, the tabs at 96–150), so the Listen tab
     can't be chosen with the remote; the gramophone is its way to a queue there.
+  - Since vrlbry's `763c258` (merged 2026-12-23) the stand opens on its Kiwix tab with "Show
+    Kiwix's library" in place of the list until a visitor asks, at 356–412 px, above the tipped
+    dot too (measured with `?tv=emulate`, 2026-12-23): walking straight up to the stand, the dot
+    stops at 515 px, and only the button's lower-left corner can be reached, from beside the
+    stand's left edge, within a turn of about 10°; the tab's kinds not at all. Level, as in
+    vrlbry, the dot is at the button's height from any distance. The card's way asks instead
+    (Menu, ↑ to "Browse Kiwix's library…", OK), and the stand then lists by itself, as before the
+    merge. Possible fix, music's own: on a TV, the button and the kinds lower on the unasked tab,
+    or OK with the dot anywhere on that tab asking.
 - **The text view and the 3D panel on common's** (vrlbry's, requested 2026-11-01 and done there
   the same day; merged here 2026-11-04 with the next two; SPEC §5.5, §5.8). common v0.6.1 →
   v0.8.1: `ui/panel.js` went for common's `panel.js`, and the text view is common's `TextView`
@@ -695,8 +720,8 @@
     in the list (on a TV with a result focused too) or through the view in each theme. The earlier
     checks (the reader's line, the 3D contents' outline, the card's A− and A+) as before. The same
     again on the site after the deploy (4c76b21's), whose books that play are pre-rendered byte
-    for byte as before the merge: 115 books, their 865 parts with 5,222 sound links, 84 sound
-    files, the catalogue and the sound index.
+    for byte as before the merge: 115 books, their 865 parts with 5,222 sound links, each book's
+    first sound file (84), the catalogue and the sound index.
 - **The kiosk's search when the libraries change.** The overlay's list is made again when the
   libraries or their books change while it shows (`overlay._relist`, 2026-11-06: the main site's
   own ZIM files open a few seconds after the page, ~10 s on a Quest). The kiosk's Search tab (VR)
@@ -754,9 +779,10 @@
     "Met tekeninge van J.H. Pierneef", Tafelberg, Pierneef's woodcut), its 4 pictures loaded,
     with no icons. axe: nothing in the dialog, on the card, in the list, in 3D or in the text view,
     on a desktop and on a TV. The books that play are pre-rendered byte for byte as before: 115
-    books, their 865 parts with 5,222 sound links, 84 sound files, the catalogue and the sound
-    index. One first visit with `?tv=emulate`, of six, did not start within 60 s (the others
-    within 3 s); Pages answered 503 at times for `indexes/list.json`, which the site lacks (404).
+    books, their 865 parts with 5,222 sound links, each book's first sound file (84), the
+    catalogue and the sound index. One first visit with `?tv=emulate`, of six, did not start
+    within 60 s (the others within 3 s); Pages answered 503 at times for `indexes/list.json`,
+    which the site lacks (404).
 - **All-libraries hall draw calls.** On the Quest: 380 → 104 standing (both eyes), 142 → 56
   walking, with one draw call per sign and no books drawn behind a nearer row. The room itself
   (chandeliers, walls, wainscots, ~31 calls per eye) could still be merged per material.

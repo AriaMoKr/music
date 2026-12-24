@@ -148,18 +148,20 @@ library ("Browse Kiwix's library…" in the card, or the Kiwix tab of the catalo
 VR), paste its address into the field under the button (or drop its link on the page), or read
 the example from the card. The page reads Kiwix's list from library.kiwix.org only when you ask
 for it (the card's button, or "Show Kiwix's library" on the stand), so a visit that never looks
-at it asks nothing of Kiwix.
+at it asks nothing of library.kiwix.org. Kiwix's mirror (below) is read for Kiwix's ZIMs you
+open from the web and, in the online version, for the recordings you play.
 Kiwix's download links work: they are turned into the same file on Kiwix's own mirror,
 `mirror.download.kiwix.org`, the one that lets a web page read its files (its other mirrors do
 not). Only what is shown is fetched, a few kilobytes at a time. On a Quest 3 in California,
-through the site's proxy, a Gutenberg ZIM opens in about 2 s and the 49 GB
-top-million Wikipedia in 2.4 s, finding an article in it in 5 s; from Kiwix's mirror directly
-those take 7-9 s, 6-7 s and 10-11 s. Web addresses reopen by themselves when
+from Kiwix's mirror directly, as the online version reads it, a Gutenberg ZIM opens in 7-9 s and
+the 49 GB top-million Wikipedia in 6-7 s, finding an article in it in 10-11 s; through an edge
+proxy (below), in about 2 s, 2.4 s and 5 s. Web addresses reopen by themselves when
 the page loads; a library's × closes it. A Wikipedia or Wikisource from the web needs a
 prebuilt index unless it is small (building one reads most of the file).
 
-The online version reads Kiwix's files through a small edge proxy that picks the mirror nearest
-you, when it has one ([how it works and how to run one](docs/DEVELOPMENT.md#reading-zims-from-the-web)).
+The online version reads Kiwix's mirror directly. A copy of the site can read Kiwix's files
+through a small edge proxy instead, one that picks the mirror nearest you
+([how it works and how to run one](docs/DEVELOPMENT.md#reading-zims-from-the-web)).
 Only Kiwix's own mirror lets a web page read its files; if you run or know one of the others,
 [here is what it would take](docs/MIRRORS.md).
 
