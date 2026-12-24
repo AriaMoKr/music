@@ -226,7 +226,17 @@
     nothing on the card or in the dialog, on a desktop and on a TV. The Shanty Book as before:
     its Listen links play in the text view and on the 3D pages, the Now playing bar with them,
     the search, the reader's line and the TV's search as they were; axe nothing through the view
-    in each theme. No page errors or warnings.
+    in each theme. No page errors or warnings. The same on the site after the deploy (`c19322b`'s,
+    5 weeks after the last one: GitHub had dropped the demo set's cache, unused for over 7 days,
+    so the ZIM came from Kiwix's mirror again, in 1.6 min, and was cached anew): untouched for
+    20 s, in a new profile, on a desktop, with a German browser, on a phone and with
+    `?tv=emulate`, the page and its atlas worker made 110 requests, all to `ariamokr.github.io`.
+    The kiosk's button, pressed (a click; on the phone a tap), listed 39 files in English and 2
+    in German; the card's dialog listed the same 39 with their pictures (on a TV by the remote's
+    OK), and the kiosk then listed them without a press; axe nothing on the card or in the
+    dialog, on a desktop and on a TV. The books that play are pre-rendered byte for byte as
+    before from the ZIM downloaded anew (115 books, their 865 parts with 5,222 sound links, 84
+    sound files, the catalogue and the sound index: 1,066 files), and The Shanty Book is as here.
 - **Garbage collection pauses** are now the main source of dropped frames on a Quest 3. The
   atlas stalls are fixed (run 2026-10-05 03:37: walking the hall 9.1 % → 0.1 % dropped, an
   ordinary room 5.4 % → 1.8 %, no drop before an atlas arrived, down from 343 of 406), and of
