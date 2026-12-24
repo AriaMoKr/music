@@ -205,7 +205,28 @@
   part's size (`navigator.storage.estimate()` gives only the total).
 - **The kiosk opens on its Kiwix tab** (done 2026-10-10): the page starts on Kiwix's library,
   more to read being what a new visitor most likely wants. Possible later: remember a returning
-  visitor's last tab.
+  visitor's last tab. *Since 2026-11-14* its list is read from Kiwix only once a visitor asks
+  for it ("Show Kiwix's library", the tab or a kind pressed, or the card's dialog opened; SPEC
+  §2.6): read as the tab was drawn, it told Kiwix's server of every visit, here and on the sites
+  made from this one. A scene restored on the tab does not ask; each visit asks anew.
+  - In music (vrlbry's `763c258`, merged 2026-12-23; pv's merge brief): nothing of music's own
+    reads Kiwix's catalogue (a recording is read from Kiwix's mirror only once it is played,
+    `remote` in `api.js`). The site as it was (`c86f15e`'s deploy), left untouched, asked
+    `opds.library.kiwix.org` for the Gutenberg feed and the languages 2.6 s after it was asked
+    for, its kiosk listing 39 files. Tests: 685 pass, 2 skipped. Checked here in headless Chrome
+    on the server, a new profile each time as a private window (the bad-password count stayed
+    0): left untouched for 20 s on a desktop, with a German browser, on a phone and with
+    `?tv=emulate`, the page and its workers (the atlas worker) asked only the server and, for
+    the Hallway's view out of the door, `ariamokr.github.io`; none to Kiwix. The kiosk stood on
+    its Kiwix tab with its kinds, the line and "Show Kiwix's library". Pressed (a click where it
+    is drawn; on the phone the card collapsed, the view turned to the stand by a finger and a
+    tap), it read the feed and the languages and listed Gutenberg in English, 39 files; with a
+    German browser in German, 2. The card's "Browse Kiwix's library…" (a click; on a TV the
+    remote's OK) listed the same 39, and the kiosk then listed them without a press. axe:
+    nothing on the card or in the dialog, on a desktop and on a TV. The Shanty Book as before:
+    its Listen links play in the text view and on the 3D pages, the Now playing bar with them,
+    the search, the reader's line and the TV's search as they were; axe nothing through the view
+    in each theme. No page errors or warnings.
 - **Garbage collection pauses** are now the main source of dropped frames on a Quest 3. The
   atlas stalls are fixed (run 2026-10-05 03:37: walking the hall 9.1 % → 0.1 % dropped, an
   ordinary room 5.4 % → 1.8 %, no drop before an atlas arrived, down from 343 of 406), and of
